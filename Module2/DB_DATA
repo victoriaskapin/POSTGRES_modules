@@ -1,0 +1,38 @@
+Course 2 DataBase
+
+Host:     pg.pg4e.com 
+Port:     5432 
+Database: pg4e_6200bbe781 
+User:     pg4e_6200bbe781 
+Password:  pg4e_p_c811b9084b1b0c0
+
+
+psql -h pg.pg4e.com -p 5432 -U pg4e_6200bbe781 pg4e_6200bbe781
+
+Host: pg.pg4e.com
+Port: 5432
+Database: readonly
+User: readonly
+Password: secret_pg4e  (hide/show copy)
+
+psql -h pg.pg4e.com -p 5432 -U readonly readonly
+
+
+// CONECTARSE CON NODEJS 
+
+postgresql://test1:test1@localhost:5432/testdb
+
+
+// DOUBLE JOIN FOR A VIEW 
+
+CREATE OR REPLACE VIEW full_library_view AS
+SELECT 
+    l.id,
+    l.title,
+    a.name AS author,
+    l.year_of_publication,
+    s.label AS status,
+    l.rating
+FROM library l
+JOIN authors a ON l.author_id = a.id
+JOIN status s ON l.status_id = s.id;
